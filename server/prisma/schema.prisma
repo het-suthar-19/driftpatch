@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Org {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+
+  users User[]
+  repos Repo[]
+}
+
+model User {
+  id        String   @id @default(cuid())
+  clerkId   String   @unique
+  orgId     String
+  email     String
+  createdAt DateTime @default(now())
+
+  org Org @relation(fields: [orgId], references: [id])
+}
+
+model Repo {
+  id                   String    @id @default(cuid())
+  orgId                String
+  name                 String
+  githubRepo           String    @unique
+  watchedPackagesJson  String
+  lastScannedAt        DateTime?
+
+  org  Org           @relation(fields: [orgId], references: [id])
+  runs PipelineRun[]
+}
+
+model PipelineRun {
+  id                String    @id @default(cuid())
+  repoId            String
+  status            String    @default("queued")
+  changeEventJson   String?
+  impactReportJson  String?
+  fixesJson         String?
+  prUrl             String?
+  errorMessage      String?
+  createdAt         DateTime  @default(now())
+  completedAt       DateTime?
+
+  repo Repo @relation(fields: [repoId], references: [id])
+}

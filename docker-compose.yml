@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: driftpatch-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-driftpatch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-driftpatch}
+      POSTGRES_DB: ${POSTGRES_DB:-driftpatch}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - driftpatch_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-driftpatch}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  driftpatch_postgres_data:

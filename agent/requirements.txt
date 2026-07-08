@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+groq
+python-dotenv
+langgraph
+httpx
+gitpython
+PyGithub
+apscheduler
+tree-sitter

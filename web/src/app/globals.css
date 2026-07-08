@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * DriftPatch design tokens.
+ * shadcn's variable *names* are kept as-is so every generated component
+ * works without modification — only the values are ours. Brand/semantic
+ * colors that shadcn doesn't have an opinion on (brand, success, info) are
+ * added as extra tokens below the shadcn set.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* DriftPatch semantics — deliberately separate from shadcn's generic --accent */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-subtle-foreground: var(--brand-subtle-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-subtle-foreground: var(--success-subtle-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-subtle-foreground: var(--info-subtle-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-subtle-foreground: var(--destructive-subtle-foreground);
+
+  /* radius scale: xs 4 / sm 6 / md 10 / lg 14, tuned off a 10px base */
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.4);
+  --radius-xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #f7f8fa; /* Cool Paper */
+  --foreground: #14171c; /* Graphite Ink */
+  --card: #ffffff;
+  --card-foreground: #14171c;
+  --popover: #ffffff;
+  --popover-foreground: #14171c;
+
+  --primary: #14171c; /* solid Graphite Ink — not brand amber, see design system */
+  --primary-foreground: #f7f8fa;
+  --secondary: #eef0f3;
+  --secondary-foreground: #14171c;
+  --muted: #eef0f3;
+  --muted-foreground: #878e98;
+
+  --accent: #eef0f3; /* structural hover tint — NOT the brand color */
+  --accent-foreground: #14171c;
+
+  --destructive: #b4402f; /* Brick */
+  --destructive-foreground: #ffffff;
+  --destructive-subtle: #fbe7e3;
+  --destructive-subtle-foreground: #8c3123;
+
+  --border: #e4e7ec;
+  --input: #cbd1da;
+  --ring: #b36b2e; /* Signal Amber focus ring */
+  --radius: 0.625rem;
+
+  /* brand / semantic */
+  --brand: #b36b2e; /* Signal Amber */
+  --brand-foreground: #ffffff;
+  --brand-subtle: #f6e9dc;
+  --brand-subtle-foreground: #7a4a1f;
+
+  --success: #1f6f5c; /* Resolved Teal */
+  --success-foreground: #ffffff;
+  --success-subtle: #e1f0ec;
+  --success-subtle-foreground: #175545;
+
+  --info: #4a5b7a; /* Slate */
+  --info-foreground: #ffffff;
+  --info-subtle: #e7ecf4;
+  --info-subtle-foreground: #38455c;
+
+  --chart-1: #b36b2e;
+  --chart-2: #1f6f5c;
+  --chart-3: #4a5b7a;
+  --chart-4: #878e98;
+  --chart-5: #b4402f;
+
+  /* instrument rail — constant in both themes, defined once here */
+  --sidebar: #12151a;
+  --sidebar-foreground: #c7cbd1;
+  --sidebar-primary: #e2a257;
+  --sidebar-primary-foreground: #12151a;
+  --sidebar-accent: rgba(255, 255, 255, 0.07);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #e2a257;
+}
+
+.dark {
+  --background: #101317;
+  --foreground: #f2f3f5;
+  --card: #171b20;
+  --card-foreground: #f2f3f5;
+  --popover: #171b20;
+  --popover-foreground: #f2f3f5;
+
+  --primary: #f2f3f5; /* dark mode flips: light fill, ink text */
+  --primary-foreground: #14171c;
+  --secondary: #1d2229;
+  --secondary-foreground: #f2f3f5;
+  --muted: #1d2229;
+  --muted-foreground: #6b7280;
+
+  --accent: #1d2229;
+  --accent-foreground: #f2f3f5;
+
+  --destructive: #e2776a;
+  --destructive-foreground: #101317;
+  --destructive-subtle: #3a1f1a;
+  --destructive-subtle-foreground: #f0a99e;
+
+  --border: #262b33;
+  --input: #333a44;
+  --ring: #e2a257;
+
+  --brand: #e2a257;
+  --brand-foreground: #1a1206;
+  --brand-subtle: #3a2a18;
+  --brand-subtle-foreground: #f0c089;
+
+  --success: #4fbfa0;
+  --success-foreground: #0c1f1a;
+  --success-subtle: #163029;
+  --success-subtle-foreground: #7edbc1;
+
+  --info: #8fa6c9;
+  --info-foreground: #0f1722;
+  --info-subtle: #1c2530;
+  --info-subtle-foreground: #b7c7e0;
+
+  --chart-1: #e2a257;
+  --chart-2: #4fbfa0;
+  --chart-3: #8fa6c9;
+  --chart-4: #6b7280;
+  --chart-5: #e2776a;
+
+  /* --sidebar-* intentionally not redeclared: the instrument rail
+     stays constant regardless of theme, inherited from :root */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
